@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="Creovate logo">
+  <rect width="36" height="36" rx="10" fill="#8B5CF6" />
+  <path
+    d="M23.5 12.2a7.5 7.5 0 1 0 0 11.6"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <circle cx="24.5" cy="18" r="2.2" fill="#A78BFA" />
+</svg>
