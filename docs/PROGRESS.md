@@ -22,7 +22,7 @@ Organized by feature area rather than day-wise logs. Planned work is kept separa
 - **Completed:** `analyticsUtils.js` (local-timezone date filtering `7d`/`30d`/`90d`/`all`, status/platform/type distributions, monthly created vs. published activity) and `Analytics.jsx` (5 real KPIs, 4 Recharts charts: Status donut, horizontal Platform bar chart, Content Type bar chart, Monthly Creation & Publishing bar chart; invalid-date warning banner; empty range/library states; separate **Demo Data Only** reach preview).
 
 ### Project structure & documentation baseline
-- **Completed:** Reorganized repository into `frontend/` + reserved dependency-free `backend/` placeholder (`D06`); aligned all 10 core Markdown docs with `Student_Project_Templates` formatting and Mermaid architecture diagrams; initialized Git on `main` and pushed initial commit `fa68610` to `https://github.com/pankaj-codes06/Dev-Creovate.git`.
+- **Completed:** Reorganized repository into `frontend/` + reserved dependency-free `backend/` placeholder (`D06`); aligned all 10 core Markdown docs with `Student_Project_Templates` formatting and Mermaid architecture diagrams; added conceptual/logical **17-entity ERD** in [ERD.md](ERD.md) (no database implemented yet); initialized Git on `main` and pushed initial commit `fa68610` to `https://github.com/pankaj-codes06/Dev-Creovate.git`.
 - **Related decisions:** [D06](DECISIONS.md).
 
 ## Improvements and bug fixes

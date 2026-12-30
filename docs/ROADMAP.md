@@ -6,12 +6,13 @@ Organized by development phases and feature milestones. Incomplete work is kept 
 - [x] Define product vision, brand identity, and frontend-only JavaScript approach ([D01–D03](DECISIONS.md)).
 - [x] Reorganize repository into `frontend/` + reserved `backend/` placeholder ([D06](DECISIONS.md)).
 - [x] Establish and harmonize all 10 project documentation files (`Student_Project_Templates` style).
+- [x] Add conceptual/logical Entity Relationship Diagram in [ERD.md](ERD.md) (no database implemented yet).
 - [x] Initialize Git repository and push baseline to `https://github.com/pankaj-codes06/Dev-Creovate`.
 - [ ] Resolve remaining open questions (`OQ-05`–`OQ-10`, plus single-user vs. multi-user in `OQ-03`) in [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## Phase 2 — Architecture & foundation tooling
 - [ ] Select backend runtime/framework, database, authentication, and hosting ([TECH_STACK.md](TECH_STACK.md)).
-- [ ] Complete full-stack architecture review ([ARCHITECTURE.md](ARCHITECTURE.md)).
+- [ ] Complete full-stack architecture review ([ARCHITECTURE.md](ARCHITECTURE.md)) and finalize physical database schema from [ERD.md](ERD.md).
 - [ ] Configure URL routing (`OQ-10`), linting/formatting, automated tests, `.env.example`, and backend health check (if a custom server is chosen).
 
 ## Phase 3 — Core content workflow (V1 prototype → persistent V1)

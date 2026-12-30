@@ -18,6 +18,7 @@ Creovate is an envisioned creator management platform designed to help content c
 - [Non-Functional Requirements](#non-functional-requirements)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
+- [Database Design (ERD)](#database-design-erd)
 - [Project Folder Structure](#project-folder-structure)
 - [Installation and Setup](#installation-and-setup)
 - [How to Run the Project](#how-to-run-the-project)
@@ -168,6 +169,10 @@ flowchart LR
 
 The `backend/` directory is a reserved, dependency-free placeholder. Full data-flow notes and future backend considerations are documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Database Design (ERD)
+
+No database exists yet—the current frontend persists only a flat `ContentItem` array in browser `localStorage`. A conceptual, database-agnostic **Entity Relationship Diagram (ERD)** covering all 17 justified entities (core content, identity/workspaces, platforms, notifications, analytics snapshots, brand collaborations, revenue/expenses, and planned AI generations) is documented in [docs/ERD.md](docs/ERD.md).
+
 ## Project Folder Structure
 
 ```text
@@ -195,7 +200,7 @@ Dev-Creovate/
 │   ├── tests/.gitkeep
 │   ├── package.json
 │   └── README.md
-├── docs/                        # REQUIREMENTS, ARCHITECTURE, TECH_STACK, BEST_PRACTICES, DECISIONS, ROADMAP, PROGRESS
+├── docs/                        # REQUIREMENTS, ARCHITECTURE, ERD, TECH_STACK, BEST_PRACTICES, DECISIONS, ROADMAP, PROGRESS
 ├── AGENTS.md
 ├── AI_CONTEXT.md
 ├── README.md
@@ -277,4 +282,4 @@ No `LICENSE` file is currently present in the repository (`TBD` — choose a lic
 
 ---
 
-*Documentation index:* [AI_CONTEXT.md](AI_CONTEXT.md) · [AGENTS.md](AGENTS.md) · [REQUIREMENTS](docs/REQUIREMENTS.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [TECH_STACK](docs/TECH_STACK.md) · [BEST_PRACTICES](docs/BEST_PRACTICES.md) · [DECISIONS](docs/DECISIONS.md) · [ROADMAP](docs/ROADMAP.md) · [PROGRESS](docs/PROGRESS.md)
+*Documentation index:* [AI_CONTEXT.md](AI_CONTEXT.md) · [AGENTS.md](AGENTS.md) · [REQUIREMENTS](docs/REQUIREMENTS.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [ERD](docs/ERD.md) · [TECH_STACK](docs/TECH_STACK.md) · [BEST_PRACTICES](docs/BEST_PRACTICES.md) · [DECISIONS](docs/DECISIONS.md) · [ROADMAP](docs/ROADMAP.md) · [PROGRESS](docs/PROGRESS.md)

@@ -57,11 +57,14 @@ Additional fields: `description`, `caption`, `hashtags`, `createdAt`, `updatedAt
 
 ### Planned conceptual entities (`TBD` — no database schema exists)
 
-- `User` / `Workspace` (ownership & preferences; single-user vs. team `TBD`)
-- `BrandCollaboration` & `Deliverable` (one-to-many; optional link to `ContentItem`)
-- `RevenueEntry` / `ExpenseEntry` / `Invoice` (linked to collaborations when applicable)
-- `AnalyticsSnapshot` (manual or future API-synced metrics; never mixed with content counts)
-- `Notification` (reminder target, trigger date, read state)
+A complete **17-entity conceptual/logical ERD** (Mermaid diagram, PK/FK/UK strategy, cardinalities, omitted-entity rationale, and `localStorage` migration path) is maintained in [ERD.md](ERD.md). At a high level:
+
+- **Identity & access:** `USER`, `WORKSPACE`, `WORKSPACE_MEMBER` (single-user V1 vs. team roles `TBD`)
+- **Platforms & content:** `CONTENT_PLATFORM`, `SOCIAL_ACCOUNT`, `CONTENT_ITEM` (evolves from current flat `localStorage` record), `CONTENT_TAG`, `CONTENT_TAG_MAP`
+- **Alerts & external analytics:** `NOTIFICATION`, `ANALYTICS_SNAPSHOT` (strictly separated from workflow counts)
+- **Business & AI (V2+):** `BRAND`, `COLLABORATION`, `COLLABORATION_DELIVERABLE`, `REVENUE_CATEGORY`, `REVENUE_ENTRY`, `EXPENSE_ENTRY`, `AI_GENERATION`
+
+Because UI views talk to `contentStorage.js` as a single data boundary, replacing `localStorage` with future API calls mapped to this schema will remain isolated from page components.
 
 ## Security and future considerations
 
