@@ -189,7 +189,11 @@ export default function Analytics({ items, onNavigate }) {
             {invalidDateCount}{' '}
             {invalidDateCount === 1 ? 'record has' : 'records have'} missing or
             invalid dates
-            {rangeId !== 'all' ? ' and were excluded from this date range.' : '.'}
+            {rangeId !== 'all'
+              ? ` and ${
+                  invalidDateCount === 1 ? 'was' : 'were'
+                } excluded from this date range.`
+              : '.'}
           </span>
         </div>
       )}
@@ -296,24 +300,29 @@ export default function Analytics({ items, onNavigate }) {
                 <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                   <BarChart
                     data={platformData}
-                    margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
+                    layout="vertical"
+                    margin={{ top: 4, right: 18, left: 8, bottom: 4 }}
                   >
                     <CartesianGrid
                       strokeDasharray="3 3"
-                      vertical={false}
+                      horizontal={false}
                       stroke="#EDF2F7"
                     />
                     <XAxis
-                      dataKey="name"
+                      type="number"
+                      allowDecimals={false}
                       axisLine={false}
                       tickLine={false}
                       tick={{ fill: '#64748B', fontSize: 12 }}
                     />
                     <YAxis
-                      allowDecimals={false}
+                      type="category"
+                      dataKey="name"
+                      width={76}
+                      interval={0}
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: '#64748B', fontSize: 12 }}
+                      tick={{ fill: '#475569', fontSize: 12, fontWeight: 500 }}
                     />
                     <Tooltip
                       content={<SimpleCountTooltip />}
@@ -323,8 +332,8 @@ export default function Analytics({ items, onNavigate }) {
                       dataKey="value"
                       name="Items"
                       fill="#8B5CF6"
-                      radius={[6, 6, 0, 0]}
-                      maxBarSize={44}
+                      radius={[0, 6, 6, 0]}
+                      barSize={22}
                       animationDuration={400}
                     />
                   </BarChart>
@@ -360,9 +369,10 @@ export default function Analytics({ items, onNavigate }) {
                     />
                     <XAxis
                       dataKey="name"
+                      interval={0}
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: '#64748B', fontSize: 12 }}
+                      tick={{ fill: '#64748B', fontSize: 11.5 }}
                     />
                     <YAxis
                       allowDecimals={false}

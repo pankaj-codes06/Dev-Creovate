@@ -61,6 +61,7 @@ export default function ContentFormModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevFocused = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -75,6 +76,9 @@ export default function ContentFormModal({
     return () => {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown, true);
+      if (prevFocused && typeof prevFocused.focus === 'function') {
+        prevFocused.focus();
+      }
     };
   }, [isOpen, onClose]);
 
@@ -120,7 +124,7 @@ export default function ContentFormModal({
               {isEdit ? 'Edit Content' : 'Add New Content'}
             </h2>
             <p className="modal-subtitle">
-              Saved locally in your browser via localStorage.
+              Saved locally in your browser.
             </p>
           </div>
           <button

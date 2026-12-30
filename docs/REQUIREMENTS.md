@@ -1,276 +1,122 @@
-# Software Requirements — Creovate
+# Requirements
 
-| Field | Value |
-|---|---|
-| **Project Name** | Creovate (*"Your creativity. One command center."*) |
-| **Document Version** | 0.1.0 (Draft) |
-| **Status** | Draft — V1 scope and business rules are **not finalized** (`TBD`) |
-| **Last Updated** | 2026-12-24 |
-| **Purpose** | Single source of truth separating confirmed facts from proposed/`TBD` requirements |
+> Status: **Draft (aligned with prototype on 2026-12-30).** V1 scope, business rules, and quantitative targets are **not finalized** (`TBD`) until open questions `OQ-05`–`OQ-10` are approved. Do not treat static demo fixtures (`Maya Patel`, sample revenue/views) as confirmed requirements.
 
-> **Important:** Per project rules in [AGENTS.md](../AGENTS.md), **V1 scope is NOT finalized**. Requirements listed below as `Proposed` or `TBD` must be confirmed by the project owner before implementation begins. Do not treat static demo UI entries (`Maya Patel`, sample platforms, sample metrics) as confirmed product requirements.
+## Problem
 
----
+Content creators (and, longer term, social media managers, agencies, and businesses) manage ideas, drafts, schedules, performance reviews, brand deals, and income across disconnected apps. This fragmentation increases context switching and makes deadlines harder to track.
 
-## 1. Problem Statement
+*Observation vs. assumption:* Fragmentation across tools is the core project premise; formal user-interview evidence (frequency, time lost, willingness to switch) is **`TBD`**.
 
-**Confirmed vision:** Content creators manage content creation, planning, publishing, performance analytics, brand collaborations, and revenue across fragmented tools. Creovate aims to consolidate these workflows into one Creator Operating System.
+## Users and roles
 
-**Detailed user pain-point validation:** `TBD` — target creator interviews and primary workflow bottlenecks have not yet been formally captured.
-
----
-
-## 2. Product Objectives
-
-**Confirmed:**
-- Provide a clean, minimal, responsive web command center named **Creovate**.
-- Unify creator content workflow and creator business visibility without clutter.
-- Clearly distinguish sample/demo data from live data during early milestones.
-
-**Proposed / `TBD`:**
-- Reduce context switching across creator tools (quantitative reduction target `TBD`).
-- Support end-to-end idea → draft → schedule → publish → review workflow (`V1` depth `TBD`).
-
----
-
-## 3. Target Users
-
-- **Confirmed high-level audience:** Content creators.
-- **Specific primary persona:** `TBD` (e.g., solo YouTubers, short-form creators, newsletter writers, LinkedIn creators, or multi-platform full-time creators).
-- **Secondary users:** `TBD` (e.g., editors, talent managers, virtual assistants, or brand contacts).
-- *Note:* `Maya Patel` in `frontend/src/data/dashboardData.js` is a fictional **demo-only** profile, not a confirmed persona.
-
----
-
-## 4. User Roles
-
-| Role | Status | Description |
+| Role / Segment | Status | Description |
 |---|---|---|
-| **Creator / Workspace Owner** | Proposed (`TBD` confirm) | Owns a workspace and manages all content, plans, collaborations, and revenue records. |
-| **Team Member / Editor / Manager** | `TBD` (Likely Future) | Collaborates on content drafts, scheduling, or review workflows. |
-| **Administrator** | `TBD` (Likely Future) | Platform/system-level administration (if Creovate becomes multi-tenant commercial SaaS). |
+| Individual content creator | Primary focus (`TBD` exact persona) | Owns a workspace and manages content, schedules, and analytics |
+| Social media manager / agency / business | Envisioned future audience | Coordinates multi-channel workflows, approvals, and reporting |
+| Team member / editor / admin | Future (`TBD`) | Multi-user permissions are deferred until single-user workflows are validated |
 
-Multi-user role permissions and workspace sharing are `TBD`.
+## Functional requirements
 
----
+IDs `FR-001`–`FR-030` stay consistent with [README.md](../README.md#functional-requirements). Items not yet implemented are marked `Planned` or `Placeholder`.
 
-## 5. Functional Requirements
+### App shell and navigation
+- **FR-001 — Responsive navigation shell:** As a creator, I want a sidebar, mobile/tablet drawer, and sticky topbar so that I can move between views on any screen. *(Implemented)*
+  - Given desktop/tablet/mobile widths, when I open Creovate, then navigation adapts without horizontal overflow.
+  - Failure case: Pressing `Escape` or clicking the backdrop closes the mobile drawer cleanly.
+- **FR-002 — Module navigation:** Switch between `Overview`, `AI Studio`, `Content Library`, `Content Calendar`, `Analytics`, `Brand Collaborations`, `Revenue Manager`, and `Settings`. *(Implemented via React state; URL routing `TBD` — `OQ-10`)*
+- **FR-003 — Global search & shortcut:** Filter content from the topbar using `Ctrl`/`Cmd+K`, clear button, and cross-module quick-results popover. *(Implemented on local `contentItems`)*
+- **FR-004 — Notifications popover:** View alerts, toggle individual read/unread state, or mark all read. *(Implemented with demo data; real alerts `TBD`)*
+- **FR-005 — Profile menu:** View account summary and navigate to Settings. *(Implemented; `Sign out` disabled until auth exists)*
 
-> Every requirement below indicates its **status** (`Prototype Implemented (Demo)`, `Proposed`, or `TBD`) and **target version** (`TBD` where V1 vs. V2 is undecided).
+### Overview (Dashboard)
+- **FR-006 — Workspace overview summary:** As a creator, I want KPIs, recent updates, and upcoming scheduled posts derived from my Content Library so that I see live workflow status immediately. *(Implemented; `Total Revenue` and reach chart remain clearly labeled demo previews)*
+  - Given content changes in Library or Calendar, when I return to Overview, then counts (`Total`, `Published`, `Scheduled`, `Draft`), Recent Content, and Upcoming Content update immediately.
+  - Failure case: An empty library shows `0` counts and clear empty states without errors.
+- **FR-007 — Quick actions:** One-click shortcuts to create content or log items directly from Overview. *(Planned — `TBD`)*
 
-### A. App Shell & Navigation
-- **FR-001 — Responsive Navigation Shell:** Provide a persistent desktop sidebar, mobile/tablet drawer, and sticky topbar across all views. *(Status: Prototype Implemented — Demo; Priority: Proposed Must Have; Version: Confirmed Day 1 foundation)*
-- **FR-002 — Client-Side Module Navigation:** Allow switching between `Overview`, `AI Studio`, `Content Library`, `Content Calendar`, `Analytics`, `Brand Collaborations`, `Revenue Manager`, and `Settings`. *(Status: Prototype Implemented via React state; URL routing: `TBD`; Version: `TBD`)*
-- **FR-003 — Global Local Search & Shortcut:** Support local filtering across content entries, `Ctrl+K`/`Cmd+K` focus shortcut, clear action, empty states, and cross-module quick-results popover. *(Status: Prototype Implemented on static demo data; backend/persistent search: `TBD`)*
-- **FR-004 — Notifications Popover:** Display notifications with unread badge and mark-all-read action. *(Status: Prototype Implemented on static demo data; real alerts/reminders: `TBD`)*
-- **FR-005 — Profile Menu & Account Access:** Display creator profile menu and link to Settings. *(Status: Prototype Implemented with disabled Sign out; authentication: `TBD`)*
+### Content Library
+- **FR-011 — Content CRUD & persistence:** As a creator, I want to create, view, edit, and delete content items so that drafts are kept safely. *(Implemented via `localStorage`)*
+  - Given a valid form, when I save, then the item persists across page reloads.
+  - Failure case: Empty title, title under 3 characters, or `Scheduled` status without a date displays field errors and creates no record. Malformed `localStorage` JSON triggers a safe recovery warning instead of crashing.
+- **FR-012 — Content metadata & statuses:** Store `title`, `description`, `contentType`, `platform`, `caption`, `hashtags`, `status` (`Draft`, `In Review`, `Scheduled`, `Published`), `scheduledDate`, `createdAt`, and `updatedAt`. *(Implemented; final taxonomy `TBD` — `OQ-07`)*
+- **FR-013 — Search, filter & sort:** Search by title, filter by platform/status/type, and sort by created or scheduled date. *(Implemented)*
 
-### B. Creator Dashboard (Overview)
-- **FR-006 — Workspace Overview Summary:** Show welcome message, current date, four key KPIs (`Total Content`, `Published Posts`, `Total Views`, `Engagement Rate`), recent content list, upcoming content queue, and a views preview chart (`7D`/`30D`). *(Status: Prototype Implemented with static demo data; live data wiring: `TBD`)*
-- **FR-007 — Quick Actions:** Provide one-click shortcuts to create content, schedule items, or log deals/income. *(Status: `TBD` / Not implemented; Version: `TBD`)*
+### Content Calendar
+- **FR-014 — Monthly calendar view:** Display scheduled content aligned to local weekdays with previous/next month and `Today` controls. *(Implemented)*
+- **FR-015 — Date interaction & filters:** Select any date to inspect/add content (preselecting `Scheduled` + chosen date), edit existing items, and filter by platform/status. *(Implemented)*
+  - Failure case: Missing or impossible dates (e.g., `2026-02-31`) do not crash the grid; they are counted separately as undated/invalid.
+- **FR-016 — Publishing reminders:** Automated reminders for upcoming or overdue posts. *(Placeholder — V2 `TBD`)*
 
-### C. AI Studio
-- **FR-008 — Content Idea & Hook Generation:** Generate topic ideas and opening hooks from a creator prompt. *(Status: Placeholder only; AI provider, cost limit, and V1 inclusion: `TBD`)*
-- **FR-009 — Script, Caption & Hashtag Drafting:** Draft scripts, captions, and hashtags with platform-specific formatting. *(Status: Placeholder only; Version: `TBD`)*
-- **FR-010 — Content Repurposing:** Convert one content item/script into formats tailored for additional platforms. *(Status: Placeholder only; Version: `TBD`)*
+### Analytics
+- **FR-017 — Real workflow analytics:** Display `Total`, `Published`, `Scheduled`, `Draft`, and `In Review` counts plus status, platform, content type, and monthly creation/publishing charts from stored records. *(Implemented and verified)*
+- **FR-018 — Date-range filtering & live metrics:** Filter local records by `Last 7 days`, `Last 30 days`, `Last 90 days`, or `All time`. Live views/reach/engagement require external APIs. *(Local filters verified; live API `TBD`)*
 
-### D. Content Library
-- **FR-011 — Content CRUD & Persistence:** Create, view, edit, archive, and delete content items with persistent storage. *(Status: Placeholder only; Version: `TBD`)*
-- **FR-012 — Categories, Tags, Platforms & Statuses:** Organize content by category, tags, target platform(s), format, and lifecycle status. *(Status: Placeholder only; exact taxonomy: `TBD`)*
-- **FR-013 — Library Search & Filtering:** Search and filter stored content by keyword, platform, status, category, or date. *(Status: Placeholder only; Version: `TBD`)*
+### Social media platforms
+- **FR-027 — Manual platform selection:** Select target platforms without API tokens. *(Implemented locally)*
+- **FR-028 — External OAuth account connection:** Connect creator accounts via official APIs (subject to platform approval/cost). *(Won't Have in V1 — Future)*
+- **FR-029 — Automated cross-platform publishing:** Publish directly to social networks. *(Won't Have in V1 — Future)*
 
-### E. Content Calendar
-- **FR-014 — Calendar Planning Views:** View scheduled content in monthly/weekly/queue layouts. *(Status: Placeholder only; Version: `TBD`)*
-- **FR-015 — Scheduling, Deadlines & Status Tracking:** Assign/update publishing dates and review deadlines by platform and status. *(Status: Placeholder only; drag-and-drop: `TBD`; Version: `TBD`)*
-- **FR-016 — Publishing Reminders:** Notify creators about upcoming scheduled items or overdue drafts. *(Status: Placeholder only; delivery channel email/in-app/push: `TBD`; Version: `TBD`)*
+### AI Studio *(Placeholder — V2 `TBD`)*
+- **FR-008 — Idea & hook generation:** Prompt-based ideas and opening hooks (provider/cost/privacy `TBD`).
+- **FR-009 — Script, caption & hashtag drafting:** Platform-specific drafting.
+- **FR-010 — Content repurposing:** Adapt one piece into multiple platform formats.
 
-### F. Analytics
-- **FR-017 — Performance Metrics Tracking:** Track views, likes, comments, shares, reach, and engagement rate. *(Status: Placeholder only; manual entry vs. API sync: `TBD`; Version: `TBD`)*
-- **FR-018 — Platform Breakdown & Date Filtering:** Compare performance across platforms and filter by date range (`7D`, `30D`, custom `TBD`). *(Status: Prototype preview chart only; full module: `TBD`)*
+### Brand Collaborations *(Placeholder — V2 `TBD`)*
+- **FR-019 — Brand & opportunity management:** Brand records, contacts, outreach notes, and sponsorship stages (`TBD` — `OQ-07`).
+- **FR-020 — Deliverables & deadlines:** Track campaign deliverables linked to content items.
 
-### G. Brand Collaborations
-- **FR-019 — Brand & Opportunity Management:** Store brand profiles, contacts, outreach/pitch notes, and sponsorship status. *(Status: Placeholder only; Version: `TBD`)*
-- **FR-020 — Deliverables & Deadline Tracking:** Track campaign deliverables, briefs, approvals, and due dates linked to content items. *(Status: Placeholder only; Version: `TBD`)*
+### Revenue Manager *(Placeholder — V2/Future `TBD`)*
+- **FR-021 — Income & expense tracking:** Log income by category and creator expenses (`TBD` — `OQ-07`).
+- **FR-022 — Invoices & payment status:** Manage sponsorship invoices and payment statuses. *(Won't Have in V1)*
+- **FR-023 — Financial summaries:** Period and source breakdowns (tax/currency rules `TBD`).
+- **FR-030 — External payment gateway integration:** Collect payouts inside Creovate. *(Won't Have in V1 — Future)*
 
-### H. Revenue Manager
-- **FR-021 — Income & Expense Tracking:** Record income by source (sponsorships, affiliates, products, ad revenue — `exact categories TBD`) and creator expenses. *(Status: Placeholder only; Version: `TBD`)*
-- **FR-022 — Invoices & Payment Status:** Track sponsorship invoices, due dates, and paid/pending/overdue status. *(Status: Placeholder only; PDF/payment gateway: `TBD`; Version: `TBD`)*
-- **FR-023 — Financial Summaries:** Summarize net income, pending receivables, and earnings by source/period. *(Status: Placeholder only; tax/multi-currency rules: `TBD`; Version: `TBD`)*
+### Identity and Settings *(Planned / Placeholder)*
+- **FR-024 — Registration, login & sessions:** Secure user authentication and workspace isolation. *(Planned — stack `TBD`)*
+- **FR-025 — Workspace & profile settings:** Profile, timezone, default currency, display, and notification settings. *(Placeholder)*
+- **FR-026 — Password reset & account deletion:** Recover access and delete workspace data. *(Planned)*
 
-### I. Settings & Identity (Cross-Cutting)
-- **FR-024 — User Registration, Login & Session Management:** Secure authentication and workspace isolation. *(Status: Not implemented; auth strategy: `TBD`; Version: `TBD`)*
-- **FR-025 — Workspace & Profile Settings:** Manage profile details, default currency/timezone, theme/display preferences, and notifications. *(Status: Placeholder only; Version: `TBD`)*
+## Quality and access (NFRs)
 
----
+IDs align with [README.md](../README.md#non-functional-requirements). Quantitative targets are **proposed (`TBD`)**.
 
-## 6. Non-Functional Requirements
+- **NFR-001 (Performance):** Fast local interactions and clean Vite build (Core Web Vitals targets `TBD`).
+- **NFR-002 (Security):** No secrets in Git or client bundles; server-side authZ/validation once backend exists.
+- **NFR-003 (Reliability):** Zero uncaught runtime errors; safe fallback for corrupt `localStorage` data; uptime target `TBD`.
+- **NFR-004 (Scalability):** Paginate/filter server records once database persistence is added (target scale `TBD`).
+- **NFR-005 (Usability):** Consistent design tokens, clear empty states, explicit demo labels.
+- **NFR-006 (Accessibility):** Semantic HTML, native buttons, `:focus-visible`, `aria-*`, `Escape` closing (formal WCAG target `TBD`).
+- **NFR-007 (Maintainability):** JavaScript-only (`.js`/`.jsx`), clear module boundaries, synchronized docs.
+- **NFR-008 (Responsiveness):** Zero horizontal overflow verified at `1440×900`, `768×1024`, `390×844` across all implemented views.
+- **NFR-009 (Data integrity & privacy):** Validate inputs before saving; keep demo data separate; define backup/privacy policy before public launch.
+- **NFR-010 (QA):** Run `npm --prefix frontend run build` and browser checks before claiming completion; automated test stack `TBD`.
+- **Access:** Currently single-browser local storage with no login. Server-side per-workspace access rules and tests are required once authentication is implemented.
 
-> Quantitative SLA/performance targets are marked `TBD` pending owner confirmation.
+## Business rules (`TBD` except prototype behavior)
 
-| Category | Requirement / Current Baseline | Target |
+- **Content statuses:** Prototype uses `Draft`, `In Review`, `Scheduled`, `Published`. Exact allowed transitions remain `TBD`.
+- **Scheduling:** `Scheduled` items require a valid `YYYY-MM-DD` date; dates are handled in local calendar time to avoid UTC shifts.
+- **Analytics honesty:** Never derive views, likes, reach, engagement rate, or revenue from Content Library counts. Engagement formula for future live analytics is `TBD` (`OQ-08`).
+- **Deal stages, revenue categories, tax, currency:** All `TBD` (`OQ-07`).
+
+## Scope
+
+- **Working prototype (local only):** App shell, `Overview`, `Content Library` CRUD, `Content Calendar`, `Analytics`, manual platform labels.
+- **Discovery direction for V1 (pending approval):** `Overview`, `Content Library`, `Content Calendar`, basic `Settings` (manual planning first).
+- **Deferred (V2 / Future):** `AI Studio`, `Brand Collaborations`, `Revenue Manager`, publishing reminders, live social APIs, automated publishing, payment gateways, multi-user team permissions.
+
+## Open questions
+
+| ID | Question | Status |
 |---|---|---|
-| **Performance** | Fast interactive client rendering and small CSS/UI footprint; production build ~250ms today. | Load time / Core Web Vitals targets: `TBD` |
-| **Security** | No secrets in client code; strict input validation and authZ once backend exists. | Auth standard, CSRF/XSS/rate-limit policy: `TBD` |
-| **Privacy** | Demo data clearly labeled; no real PII collected in prototype. | Privacy policy / data deletion / retention rules: `TBD` |
-| **Reliability** | Zero uncaught console/runtime errors (verified on Day 1 prototype). | Error budget / retry rules: `TBD` |
-| **Availability** | Local Vite app only today. | Hosting uptime target: `TBD` |
-| **Scalability** | Single-user static dataset today. | Expected users / items per workspace: `TBD` |
-| **Maintainability** | Modular JavaScript + React components and CSS custom properties. | Linting, formatting & coverage targets: `TBD` |
-| **Accessibility** | Semantic landmarks, `aria-*` labels, keyboard shortcuts, `Escape` closing, `:focus-visible` rings. | Formal WCAG compliance target (e.g., AA): `TBD` |
-| **Usability** | Clean, minimal SaaS UI with clear empty states and feedback. | Usability test criteria: `TBD` |
-| **Responsiveness** | Verified on `1440×900`, `768×1024`, and `390×844` with zero horizontal overflow. | Additional breakpoints/device matrix: `TBD` |
-| **Backup & Recovery** | Not applicable yet (no persistent storage). | Backup cadence & restore objective: `TBD` |
-
----
-
-## 7. Business Rules
-
-All business rules below are **`TBD` (unresolved)** unless marked otherwise:
-- **Content lifecycle statuses & allowed transitions:** Prototype demo uses `Draft`, `In Review`, `Scheduled`, `Published`. Exact confirmed statuses and whether backward transitions are allowed are `TBD`.
-- **Content scheduling:** Timezone handling, past-date rules, and multi-platform scheduling of one item vs. separate records are `TBD`.
-- **Platform associations:** Supported platforms list (demo includes `YouTube`, `Instagram`, `X`, `Substack`, `TikTok`, `LinkedIn`) is `TBD`.
-- **Analytics calculations:** Exact engagement rate formula (e.g., `(likes + comments + shares) / views` vs. `/ reach`) and period-over-period comparison rules are `TBD`.
-- **Brand collaboration lifecycle:** Deal stages (e.g., `Lead` → `Pitched` → `Negotiating` → `Contracted` → `In Production` → `Delivered` → `Paid`) are `TBD`.
-- **Payment tracking & invoices:** Partial payments, overdue thresholds, invoice numbering, and tax/GST handling are `TBD`.
-- **Revenue categories:** Confirmed categories are `TBD`.
-- **Currency handling:** Single default currency vs. multi-currency conversion is `TBD`.
-- **User permissions & data ownership:** Export/deletion rights and future team access boundaries are `TBD`.
-
----
-
-## 8. User Workflows
-
-Detailed finalized flows depend on V1 scope confirmation. Planned high-level flows to specify once V1 is locked:
-1. Creator onboarding & workspace setup — `TBD`
-2. Creating/drafting content with AI Studio — `TBD`
-3. Saving & organizing content in Content Library — `TBD`
-4. Planning/scheduling content on Content Calendar — `TBD`
-5. Tracking publishing status & reminders — `TBD`
-6. Reviewing content & platform analytics — `TBD`
-7. Managing brand collaboration pipeline & deliverables — `TBD`
-8. Tracking revenue, expenses & invoice statuses — `TBD`
-
-*Alternate/failure paths (e.g., AI provider failure, validation error, network offline, duplicate entry) are `TBD`.*
-
----
-
-## 9. Data Requirements
-
-No database schema exists yet. Candidate conceptual entities (**proposed, not finalized**):
-- **User / Creator Profile:** identity, preferences, timezone, default currency (`TBD`).
-- **Workspace:** owner, settings (`TBD` whether 1:1 with User in V1).
-- **Content Item:** title, body/script, format, platform(s), category, tags, status, scheduled/published timestamps, optional link to collaboration deliverable (`TBD`).
-- **Analytics Snapshot:** content/platform reference, date, views, likes, comments, shares, reach, source (`manual` vs. `API`, `TBD`).
-- **Brand / Collaboration:** brand details, contact, stage, rate, deliverables, deadlines (`TBD`).
-- **Revenue / Expense / Invoice Entry:** type, category, amount, currency, status, date, linked collaboration (`TBD`).
-- **Notification / Reminder:** recipient, message, trigger date, read state (`TBD`).
-
-Validation rules, retention, and ownership boundaries are `TBD`.
-
----
-
-## 10. External Integrations
-
-| Integration | Status | Risks Requiring Investigation |
-|---|---|---|
-| **YouTube Data / Analytics API** | `TBD` (Likely Future) | OAuth verification, quota limits, read-only vs. upload scopes |
-| **Instagram Graph API** | `TBD` (Likely Future) | Meta app review, Business/Creator account requirement, API restrictions |
-| **TikTok API** | `TBD` (Likely Future) | Strict app approval, sandbox vs. production access, policy limits |
-| **LinkedIn / X / Substack** | `TBD` (Likely Future) | Paid/restricted API tiers (e.g., X), lack of official Substack API |
-| **AI Provider (LLM API)** | `TBD` | Usage cost, rate limits, privacy of creator drafts, hallucination review |
-| **Payment / Invoicing Services** | `TBD` (Likely Future) | Fees, regional compliance, liability vs. simple ledger tracking |
-| **Email / Notification Services** | `TBD` | Free-tier limits, deliverability, opt-in preferences |
-
-- **Required for V1:** `TBD`
-- **Optional for V1:** `TBD`
-- **Future integrations:** `TBD`
-
----
-
-## 11. Acceptance Criteria
-
-- **Day 1 Frontend Prototype (already verified via headless Chrome QA):**
-  - Given desktop (`1440×900`), tablet (`768×1024`), or mobile (`390×844`), when the app loads, then zero horizontal overflow and zero console/network errors occur.
-  - Given any of the 8 sidebar items, when clicked, then `aria-current="page"` and the active view heading update accordingly.
-  - Given a search query with zero matches, when entered on Overview, then empty states render cleanly and **Clear filter** restores all demo entries.
-- **All proposed V1 functional requirements (FR-007–FR-025 and persistent versions of FR-002–FR-006):** Testable `Given / When / Then` acceptance criteria are **`TBD`** pending V1 scope confirmation.
-
----
-
-## 12. MoSCoW Prioritization
-
-**Unresolved (`TBD`).** V1 prioritization has **not** been finalized by the project owner. Every proposed module below awaits explicit classification:
-
-- **Must Have:** `TBD`
-- **Should Have:** `TBD`
-- **Could Have:** `TBD`
-- **Won't Have in V1:** `TBD`
-
----
-
-## 13. Scope Definition
-
-- **Currently implemented (Day 1 prototype):** App shell, React-state navigation, static-demo Overview dashboard, local search, local popovers, 7 placeholder pages. See [PROGRESS.md](PROGRESS.md).
-- **V1 Scope:** `TBD` *(owner must select a realistic subset suitable for ~1 month solo development)*.
-- **V2 Scope:** `TBD`
-- **Long-term Vision:** All-in-one Creator Operating System uniting creation, planning, publishing, analytics, collaborations, and revenue.
-- **Explicitly Out of Scope for Day 1 (confirmed):** Backend, database, authentication, real AI APIs, live social media integrations, payment systems.
-
----
-
-## 14. Assumptions and Constraints
-
-**Confirmed constraints:**
-- Individual/solo developer; initial version target ~1 month; limited hosting budget (exact figure `TBD`).
-- Frontend uses JavaScript only (no TypeScript) with React, Vite, CSS3, Lucide React, and Recharts.
-- Demo data must never be presented as live data.
-
-**Unverified assumptions:**
-- Single-creator workspace precedes multi-user team collaboration.
-- Creators publish across multiple platforms and want one unified planning/business view.
-- Manual data entry may substitute for live social APIs in V1 (`TBD`).
-
-**Third-party dependencies:** Unresolved external APIs (AI, social platforms, email, payments) are all `TBD`.
-
----
-
-## 15. Risks and Dependencies
-
-| Risk | Type | Potential Mitigation (`Proposed`) |
-|---|---|---|
-| Scope creep across 7 modules in ~1 month | Product / Schedule | Lock a minimal V1 vertical slice before coding |
-| Restricted/paid social platform APIs | Integration / Cost | Start with manual entry / CSV import; evaluate APIs later |
-| AI API cost spikes & data privacy concerns | Operational / Privacy | Cap usage, bring-your-own-key or defer AI, disclose data handling |
-| Security gaps once auth/data persistence are added | Security | Select proven auth/DB services; follow OWASP basics; review early |
-| Overengineering backend/DB for V1 | Technical | Prefer simplest architecture in [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Low switching incentive vs. Notion/Sheets | Adoption | Validate top pain point with real creators before building V2 |
-
----
-
-## 16. Success Metrics
-
-All quantitative success targets are **`TBD` (proposed indicators only, not confirmed targets)**:
-- User activation rate (e.g., first content item created/planned) — target `TBD`
-- Weekly active creators — target `TBD`
-- Content items managed per active creator — target `TBD`
-- End-to-end workflow completion rate — target `TBD`
-- Self-reported time saved per week — target `TBD`
-- 4-week retention — target `TBD`
-- Qualitative user feedback / willingness to pay — target `TBD`
-
----
-
-## 17. Open Questions
-
-| ID | Question | Why It Matters | Impact on Requirements | Status |
-|---|---|---|---|---|
-| **OQ-01** | Which of the 7 modules belong in V1 vs. V2/Future? | Prevents unrealistic 1-month solo scope | Drives all MoSCoW & FR versions | Open |
-| **OQ-02** | Who is the exact primary creator persona and core platforms? | Shapes taxonomy, formats, and UX | Impacts FR-012, FR-017, Integrations | Open |
-| **OQ-03** | Is V1 strictly single-user or multi-user (teams/editors)? | Determines roles, authZ, and sharing | Impacts Section 4 & Data Requirements | Open |
-| **OQ-04** | Manual data entry vs. live social/AI/payment integrations in V1? | Drives API costs, approvals, and risk | Impacts Section 10 & Risks | Open |
-| **OQ-05** | Is Creovate a portfolio/student build or commercial SaaS? | Sets security, legal, billing, and hosting bar | Impacts NFRs & Constraints | Open |
-| **OQ-06** | Exact budget limit for hosting, database, email, and AI APIs? | Constrains tech stack selection | Impacts [TECH_STACK.md](TECH_STACK.md) | Open |
-| **OQ-07** | Confirmed content statuses, deal stages, revenue categories, and currency rules? | Prevents rework in data model & UI | Impacts Business Rules & Data Entities | Open |
-| **OQ-08** | Exact analytics engagement-rate formula and comparison rules? | Ensures consistent KPI numbers | Impacts FR-006, FR-017, FR-018 | Open |
-| **OQ-09** | Measurable NFR targets (load time, uptime, WCAG level, backup cadence)? | Makes NFRs verifiable | Impacts Section 6 & QA | Open |
-| **OQ-10** | Should client-side URL routing be added before V1 backend work? | Enables deep links & browser Back/Forward | Impacts FR-002 & [ARCHITECTURE.md](ARCHITECTURE.md) | Open |
+| `OQ-01` | V1 module scope (`Overview`, `Library`, `Calendar`, basic `Settings`) | Discovery answer noted; pending final approval |
+| `OQ-02` | Primary creator segment prioritization (all segments long term) | Discovery answer noted; pending final approval |
+| `OQ-03` | Platforms (manual V1, all platforms long term) / single vs. multi-user | Clarify single vs. multi-user in V1 |
+| `OQ-04` | Publishing (manual V1, direct APIs later) | Discovery answer noted; pending final approval |
+| `OQ-05` | Portfolio/student build vs. commercial SaaS for V1 | Open |
+| `OQ-06` | Budget limits for hosting, database, email, and AI APIs | Open |
+| `OQ-07` | Final content statuses, deal stages, revenue categories, and currency rules | Open |
+| `OQ-08` | Exact engagement-rate formula and period comparison rules | Open |
+| `OQ-09` | Measurable NFR targets (load time, uptime, WCAG level, backup cadence) | Open |
+| `OQ-10` | Add client-side URL routing before backend work? | Open |

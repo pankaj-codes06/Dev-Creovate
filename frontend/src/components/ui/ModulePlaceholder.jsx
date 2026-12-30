@@ -10,17 +10,17 @@ export default function ModulePlaceholder({
 }) {
   return (
     <div className="placeholder-wrapper">
-      <div className="page-header" style={{ marginBottom: 0 }}>
+      <div className="page-header">
         <div>
           <h1 className="page-title">{title}</h1>
-          <p className="page-subtitle">Creovate · Day 1 Foundation</p>
+          <p className="page-subtitle">Creovate · Creator OS</p>
         </div>
       </div>
 
       <section className="placeholder-card" aria-label={`${title} planned module`}>
         <span className="placeholder-badge">
           <span className="demo-chip-dot" aria-hidden="true" />
-          Planned Module · In Progress
+          Planned Module
         </span>
 
         {Icon && (

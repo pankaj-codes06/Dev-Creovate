@@ -1,75 +1,11 @@
-# AI Context — Creovate
+# Project context
 
-This document gives AI development assistants accurate, concise project context without re-reading prior conversations. For coding rules, read [AGENTS.md](AGENTS.md). For deeper details, follow the links below.
+- **Users and problem:** Content creators (and, longer term, social media managers, agencies, and businesses) lose time coordinating drafts, schedules, performance reviews, sponsorships, and income across disconnected tools.
+- **First release direction:** Discovery favors `Overview`, `Content Library`, `Content Calendar`, and basic `Settings` (with manual platform selection and planning before live integrations). Final V1 scope and remaining open questions (`OQ-05`–`OQ-10`) are awaiting confirmation.
+- **Approved technologies:** JavaScript (ES Modules, no TypeScript), React `^19.3.1`, React DOM `^19.3.1`, Vite `^8.4.6`, CSS3, Lucide React `^1.96.0`, Recharts `^3.11.3` — see [docs/DECISIONS.md](docs/DECISIONS.md) and [docs/TECH_STACK.md](docs/TECH_STACK.md).
+- **Current codebase:** `frontend/` implements `Overview`, `Content Library` (`localStorage` CRUD), `Content Calendar`, and `Analytics` (verified via headless Chrome QA, chart hover tooltips, and `13/13` `node:test` unit tests in `frontend/tests/analyticsUtils.test.js`) sharing one `contentItems` state in `frontend/src/App.jsx`. Safari/Firefox QA, UI/E2E tests, and linting remain `TBD`. `backend/` is a reserved empty placeholder (`stack TBD`).
+- **Out of scope right now:** Backend API, database, authentication, AI generation APIs, live social media OAuth/auto-publishing, payment gateways, and multi-user permissions.
+- **Open questions:** `OQ-05` (portfolio vs. commercial SaaS), `OQ-06` (budget limits), business rules (`OQ-07`, `OQ-08`), NFR targets (`OQ-09`), URL routing (`OQ-10`), and backend/DB/test stack selection.
+- **Current task:** Analytics final QA verified (unit tests, tooltips, regressions, performance audit). Keep documentation accurate and do not commit or push without permission.
 
-## Project Purpose
-
-**Creovate** (*"Your creativity. One command center."*) is an envisioned all-in-one **Creator Operating System** to help content creators manage content planning, creation, publishing workflows, performance analytics, brand collaborations, and revenue in one workspace.
-
-## Product Overview
-
-Proposed product areas:
-- Overview (Creator Dashboard)
-- AI Studio
-- Content Library
-- Content Calendar
-- Analytics
-- Brand Collaborations
-- Revenue Manager
-- Settings
-
-V1 vs. V2 boundaries are **not finalized**. Do not treat proposed features as confirmed V1 scope. See [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
-
-## Current Implementation (Verified)
-
-The repository contains a polished **Day 5 frontend prototype** inside `frontend/` built with React, JavaScript, Vite, CSS3, Lucide React, and Recharts (see [docs/TECH_STACK.md](docs/TECH_STACK.md)):
-- Responsive shell with Midnight sidebar (`#11111D`), refined active indicator, sticky topbar, mobile/tablet drawer, and Escape-key support.
-- Client-side React state navigation (`activePage` in `frontend/src/App.jsx`) across 8 views.
-- **Single source of truth for content:** `frontend/src/App.jsx` lifts `contentItems` state backed by `frontend/src/data/contentStorage.js` (`localStorage`), shared by `Overview`, `Content Library`, and `Content Calendar`.
-- Functional `Overview` dashboard deriving **4 dynamic KPIs** (`Total Content`, `Published Content`, `Scheduled Content`, `Draft Content`), **Recent Content**, and **Upcoming Content** (`Scheduled` only, nearest date first) via pure helpers in `frontend/src/data/dashboardSelectors.js`. `Total Revenue` (`$4,850`) is isolated in a dashed **Demo only** strip (not calculated from content records).
-- Functional **`Content Library`** CRUD module (`frontend/src/pages/ContentLibrary.jsx`) supporting create/edit modal with validation, delete confirmation modal, title search, platform/status/type filters, sorting, malformed-JSON recovery, and empty states.
-- Functional **`Content Calendar`** module (`frontend/src/pages/ContentCalendar.jsx`, `frontend/src/data/calendarUtils.js`) supporting monthly local-timezone grid, prev/next/`Today` navigation, outside-month cell selection, multi-item dates, status chips/mobile dots, platform/status filters, selected-date panel, prefilled **Add Content** for date (`Scheduled`), and **Edit** via reused `ContentFormModal`.
-- Local Topbar search across Content Library records (`Ctrl+K` / `Cmd+K`, clear button, empty states, cross-module quick-results popover) plus `All`/`Published`/`Scheduled`/`In Review`/`Draft` filter pills on Overview Recent Content.
-- Interactive notification popover (per-item read/unread toggle, unread pill, "Mark all read") and profile dropdown (`Demo` badge, `Sign out` disabled).
-- `7D` / `30D` Recharts **Performance Overview** area chart with dynamic period summary strip, dashed period average line, and custom tooltip (labeled demo-only).
-- Clean placeholder pages for the remaining 5 navigation items.
-- Real-browser headless Chrome QA passed on desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) with zero console errors or horizontal overflow.
-
-For the full breakdown, see [docs/PROGRESS.md](docs/PROGRESS.md).
-
-## Confirmed Decisions
-
-Recorded formally in [docs/DECISIONS.md](docs/DECISIONS.md):
-- Brand identity: **Creovate**, tagline *"Your creativity. One command center."*, Midnight/Violet/Lavender/Cloud/White palette, Inter font.
-- Frontend language: **JavaScript only** (no TypeScript).
-- Frontend tooling: React + Vite + CSS3 + Lucide React + Recharts (`frontend/`).
-- Repository layout: Separated `frontend/` (active React + Vite app) and `backend/` (reserved placeholder, stack `TBD`).
-- Demo honesty: Static sample metrics and notifications must be clearly labeled as demo data, never represented as live data.
-
-## Development Constraints
-
-- JavaScript only (`.js` / `.jsx`); do not introduce TypeScript.
-- Keep dependencies minimal; do not install packages without approval.
-- Solo-developer project; target initial version timeline is approximately 1 month with a limited hosting budget (`exact budget TBD`).
-- Backend, database, authentication, AI provider, and external API decisions are **`TBD`**.
-- Workspace is **not yet a Git repository** (`git status` fails with no `.git` directory).
-
-## Important Project Context
-
-- **Do not assume dashboard labels are confirmed requirements.** Sample persona (`Maya Patel`), sample platforms (`YouTube`, `Instagram`, `X`, `Substack`, `TikTok`, `LinkedIn`), and sample statuses (`Draft`, `In Review`, `Scheduled`, `Published`) exist only as static demo data in `frontend/src/data/dashboardData.js`.
-- **Single-chunk Vite warning:** `npm run build` (run from `frontend/`) succeeds (~250ms) with Vite's informational warning that the single JS chunk exceeds 500 kB due to bundling Recharts with React.
-- **No automated test, lint, or format scripts** exist in `frontend/package.json` or `backend/package.json` yet.
-
-## Current Milestone
-
-**Day 5 Frontend Complete (`Content Calendar` synced with `Content Library` & `Overview`) · Phase 5 Documentation Baseline Complete** — **Phase 1–4** decisions remain partially open / `TBD` (notably final V1 scope confirmation, backend/database stack, and architecture review). See [docs/ROADMAP.md](docs/ROADMAP.md).
-
-## Known Limitations
-
-- Local browser persistence only — Content Library and Overview sync via browser `localStorage` (not a server database). `Total Revenue`, chart analytics series, and notifications remain static demo-only previews.
-- No URL routing (browser Back/Forward buttons do not switch views).
-- No backend API, database, authentication, or authorization.
-- No real AI Studio generation, live Analytics, Brand Collaborations, Revenue Manager, or Settings persistence.
-- No production social platform or payment integrations.
-- No automated unit/integration/E2E test suite or CI pipeline.
-- No Git repository initialized yet.
+Read [docs/PROGRESS.md](docs/PROGRESS.md) and [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). Before editing, restate the task and flag missing information. Refresh this brief when priorities or verified status change.

@@ -7,9 +7,9 @@ import {
   CONTENT_TYPES,
   CONTENT_PLATFORMS,
   CONTENT_STATUSES,
-} from './contentLibraryData';
-import { isValidIsoDate } from './dashboardSelectors';
-import { toDateKey } from './calendarUtils';
+} from './contentLibraryData.js';
+import { isValidIsoDate } from './dashboardSelectors.js';
+import { toDateKey } from './calendarUtils.js';
 
 export const ANALYTICS_RANGES = [
   { id: '7d', label: 'Last 7 days', days: 7 },
@@ -34,8 +34,8 @@ export function toLocalDateKey(raw) {
   const trimmed = raw.trim();
   if (!trimmed) return null;
 
-  if (isValidIsoDate(trimmed)) {
-    return trimmed;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return isValidIsoDate(trimmed) ? trimmed : null;
   }
 
   const parsed = new Date(trimmed);

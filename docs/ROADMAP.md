@@ -1,25 +1,38 @@
-# Roadmap — Creovate
+# Roadmap
 
-Phased roadmap reflecting **verified actual progress**. Incomplete phases are **not** marked completed. Target dates are `TBD`.
+Organized by development phases and feature milestones. Incomplete work is kept unchecked; target dates are `TBD`.
 
-| Phase | Name | Status | Summary |
-|---|---|---|---|
-| **Phase 1** | Project Discovery | **In Progress** | Vision & tagline confirmed; target persona, pain points, constraints, and V1 priorities remain open (`OQ-01`–`OQ-10`). |
-| **Phase 2** | Requirements Engineering | **Drafted (`TBD`)** | Draft structure created in [REQUIREMENTS.md](REQUIREMENTS.md); awaits owner answers to finalize V1 scope, business rules, MoSCoW, and measurable NFRs. |
-| **Phase 3** | Technology Investigation | **Not Started (`TBD`)** | Frontend prototype stack is verified ([TECH_STACK.md](TECH_STACK.md)). Backend, database, auth, AI, testing, linting, and hosting investigation has not started. |
-| **Phase 4** | Architecture Review | **Not Started (`TBD`)** | Current frontend SPA architecture is documented in [ARCHITECTURE.md](ARCHITECTURE.md). Full-stack architecture review awaits Phase 2 & Phase 3 decisions. |
-| **Phase 5** | Project Documentation | **Completed (Baseline)** | All 10 foundational docs created (`README.md`, `AI_CONTEXT.md`, `AGENTS.md`, `docs/*`). Must be updated continuously as `TBD` decisions close. |
-| **Phase 6** | Foundation Setup | **Partial (Frontend Only)** | Frontend Day 5 prototype (`Overview` + `Content Library` CRUD + `Content Calendar` synced via `localStorage`) lives in `frontend/` and passes `npm run build` + headless Chrome QA; `backend/` is a reserved placeholder. Missing: Git init, linting/formatting, automated tests, env templates, backend/DB foundation (once chosen). |
-| **Phase 7** | Core V1 Development | **Not Started** | Depends on finalizing V1 scope in [REQUIREMENTS.md](REQUIREMENTS.md), stack in [TECH_STACK.md](TECH_STACK.md), and architecture in [ARCHITECTURE.md](ARCHITECTURE.md). |
-| **Phase 8** | Testing & Validation | **Not Started (Full V1)** | Day 1 frontend prototype passed manual/CDP browser QA across desktop, tablet, and mobile. Full V1 unit/integration/E2E/security/UAT testing awaits Phase 7. |
-| **Phase 9** | Deployment | **Not Started** | Hosting platform, domain, environment config, monitoring, and launch checklist are `TBD`. |
-| **Phase 10** | Future Improvements | **Not Started** | Potential V2+ items (`TBD`): live social platform APIs, advanced AI Studio workflows, team/editor collaboration, automated invoicing/payments, mobile app. |
+## Phase 1 — Discovery & documentation
+- [x] Define product vision, brand identity, and frontend-only JavaScript approach ([D01–D03](DECISIONS.md)).
+- [x] Reorganize repository into `frontend/` + reserved `backend/` placeholder ([D06](DECISIONS.md)).
+- [x] Establish and harmonize all 10 project documentation files (`Student_Project_Templates` style).
+- [x] Initialize Git repository and push baseline to `https://github.com/pankaj-codes06/Dev-Creovate`.
+- [ ] Resolve remaining open questions (`OQ-05`–`OQ-10`, plus single-user vs. multi-user in `OQ-03`) in [REQUIREMENTS.md](REQUIREMENTS.md).
 
----
+## Phase 2 — Architecture & foundation tooling
+- [ ] Select backend runtime/framework, database, authentication, and hosting ([TECH_STACK.md](TECH_STACK.md)).
+- [ ] Complete full-stack architecture review ([ARCHITECTURE.md](ARCHITECTURE.md)).
+- [ ] Configure URL routing (`OQ-10`), linting/formatting, automated tests, `.env.example`, and backend health check (if a custom server is chosen).
 
-## Key Dependencies & Gates
+## Phase 3 — Core content workflow (V1 prototype → persistent V1)
+- [x] **App shell & navigation:** Responsive sidebar/drawer, topbar search (`Ctrl`/`Cmd+K`), interactive notifications, profile dropdown.
+- [x] **Content Library CRUD (`localStorage`):** Create/edit/delete, validation, delete confirmation, search/filter/sort, malformed-JSON recovery.
+- [x] **Overview dashboard sync:** Dynamic KPIs (`Total`, `Published`, `Scheduled`, `Draft`), Recent Content, Scheduled-only Upcoming Content, and isolated demo-only Revenue strip.
+- [x] **Content Calendar:** Monthly grid aligned to local weekdays, month navigation, multi-item dates, filters, prefilled Add Content, and Edit syncing back to Library & Overview.
+- [x] **Analytics module:** Real Content Library KPIs, date filters (`7d`/`30d`/`90d`/`All time`), 4 Recharts workflow charts, verified pointer hover tooltips, separated demo reach preview, headless Chrome QA, and `node:test` unit tests for `analyticsUtils.js` (`13/13` passing).
+- [ ] **Settings module:** Real profile, timezone, default currency, and notification preferences.
+- [ ] **Authentication & server persistence:** Replace `localStorage` with chosen backend/database and isolate workspaces per user.
 
-1. **Gate A (Before Phase 3):** Confirm V1 module scope, primary persona, manual vs. live integrations, and hosting/API budget (`OQ-01`–`OQ-06` in [REQUIREMENTS.md](REQUIREMENTS.md)).
-2. **Gate B (Before Phase 4 & 6 full-stack setup):** Select backend, database, auth, linting, and testing tools and record accepted ADRs in [DECISIONS.md](DECISIONS.md).
-3. **Gate C (Before Phase 7):** Complete full-stack foundation (Git init, lint/test scripts, health check, env examples, minimal persistence) without prematurely adding business features.
-4. **Gate D (Before Phase 9):** Verify all confirmed V1 acceptance criteria, security checks, responsive layouts, and production build.
+## Phase 4 — Quality assurance & deployment
+- [x] Add unit tests for Analytics pure calculation helpers (`frontend/tests/analyticsUtils.test.js` via built-in `node:test`).
+- [ ] Add automated UI/integration/E2E test coverage for core workflows and remaining business rules.
+- [ ] Complete cross-browser QA (Chrome verified; Safari and Firefox pending) and formal accessibility review.
+- [ ] Configure production hosting, environment variables, backups, and deployment checklist.
+
+## Phase 5 — Future expansions (V2+ — `TBD`)
+- **AI Studio:** Prompt-assisted ideas, hooks, scripts, captions, hashtags, and repurposing *(requires provider choice, privacy disclosure, and cost cap)*.
+- **Brand Collaborations:** Sponsorship pipeline, brand contacts, briefs, and deliverable checklists.
+- **Revenue Manager:** Income/expense ledger, invoices, payment statuses, and future payment gateway evaluation.
+- **Social media integrations:** Official OAuth connections, synced performance metrics, and optional publishing *(subject to API review, policy, and cost)*.
+- **Team collaboration & reminders:** Multi-user roles/permissions and automated publishing reminders.
+- **Bundle optimization:** Code-split Recharts if bundle size impacts measured load times.

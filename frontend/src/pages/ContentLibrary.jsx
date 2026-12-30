@@ -158,7 +158,7 @@ export default function ContentLibrary({
             </span>
           </div>
           <p className="page-subtitle">
-            Create, organize, and track your content drafts locally (browser localStorage · demo).
+            Create, organize, and track your content saved locally in this browser.
           </p>
         </div>
 

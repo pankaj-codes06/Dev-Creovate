@@ -122,7 +122,7 @@ export default function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
         <div className="sidebar-footer">
           <div className="workspace-pill">
             <div className="workspace-pill-top">
-              <span className="workspace-pill-title">Day 6 Preview</span>
+              <span className="workspace-pill-title">Local Workspace</span>
               <span className="workspace-pill-badge">Demo</span>
             </div>
             <p className="workspace-pill-sub">

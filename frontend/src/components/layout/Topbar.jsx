@@ -165,7 +165,7 @@ export default function Topbar({
                 </ul>
               ) : (
                 <div className="search-empty-inline">
-                  No demo content matches &ldquo;{trimmedQuery}&rdquo;.
+                  No content matches &ldquo;{trimmedQuery}&rdquo;.
                 </div>
               )}
             </div>

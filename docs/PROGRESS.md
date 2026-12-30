@@ -1,97 +1,62 @@
-# Progress Log — Creovate
+# Progress log
 
-Last updated: **2026-12-28**
+Organized by feature area rather than day-wise logs. Planned work is kept separate from completed, verified work.
 
-## 1. Current Project Status
+## Completed features
 
-**Frontend Prototype (Day 5 Content Calendar) + Documentation Baseline.**
-A polished React + JavaScript + Vite dashboard prototype exists inside `frontend/` where **Overview**, **Content Library**, and **Content Calendar** share a single `localStorage`-backed source of truth (`contentStorage.js` + `dashboardSelectors.js` + `calendarUtils.js`). Verified with `npm --prefix frontend run build` and headless Chrome QA (`0` console errors, `0` failed requests, `0px` horizontal overflow). `backend/` remains a reserved dependency-free placeholder. No backend, database, authentication, or real external APIs exist yet.
+### Core application shell & navigation
+- **Completed:** Responsive Midnight/Cloud/White shell (`MainLayout.jsx`, `Sidebar.jsx`, `Topbar.jsx`), mobile/tablet slide-over drawer (backdrop, close button, body scroll lock, `Escape` closing), client-side React state navigation across 8 views, global topbar search (`Ctrl`/`Cmd+K`, clear button, cross-module quick-results popover), interactive notifications popover (per-item read/unread toggle, unread count pill, mark all read), and profile dropdown (`Sign out` disabled until authentication exists).
+- **Related decisions:** [D01–D05](DECISIONS.md).
 
-## 2. Completed Work
+### Content Library CRUD (`localStorage` persisted)
+- **Completed:** `contentLibraryData.js`, `contentStorage.js`, `ContentFormModal.jsx`, `ConfirmDeleteModal.jsx`, and `ContentLibrary.jsx`. Supports full Create/Read/Update/Delete, field validation (required title ≥3 chars, `Scheduled` requires date, max lengths), delete confirmation modal, title search, platform/status/type filters, created/scheduled sorting, safe malformed-JSON recovery with warning banner, empty-array preservation, and feedback banners.
 
-- **Day 1 Frontend Foundation:**
-  - Scaffolded Vite + React (JavaScript only) project with Lucide React and Recharts.
-  - Created brand identity assets (`frontend/src/assets/creovate-logo.svg`, `frontend/public/favicon.svg`) and CSS3 design system (`frontend/src/styles/global.css`).
-  - Built reusable layout components (`MainLayout.jsx`, `Sidebar.jsx`, `Topbar.jsx`) and UI components (`StatCard.jsx`, `StatusBadge.jsx`, `EmptyState.jsx`, `AnalyticsPreviewCard.jsx`, `ModulePlaceholder.jsx`).
-  - Built `Overview` dashboard (`frontend/src/pages/Dashboard.jsx`) backed by static demo fixtures (`frontend/src/data/dashboardData.js`).
-  - Passed production build (`npm run build` succeeded in ~252ms).
-- **Browser QA Audit & Fixes:**
-  - Ran headless Chrome CDP audit across `1440×900`, `768×1024`, and `390×844`.
-  - Fixed 4 real issues found: missing `/favicon.svg` (`404`), placeholder badge/icon side-by-side stacking, narrow mobile cross-module search popover (`216px` → `366px`), and search input ellipsis / chart right-edge margin.
-  - Re-ran QA confirming 13/13 checks passed with `0` console errors, `0` failed requests, and `0px` horizontal overflow.
-- **Project Documentation Baseline (Phase 5):**
-  - Created `README.md`, `AI_CONTEXT.md`, `AGENTS.md`, and all 7 files under `docs/`.
-- **Frontend + Backend Repository Reorganization (2026-12-28):**
-  - Moved the React + Vite prototype cleanly into `frontend/` with zero internal import changes.
-  - Added reserved dependency-free `backend/` placeholder (`package.json`, `README.md`, `src/.gitkeep`, `tests/.gitkeep`).
-  - Updated repository paths and recorded [ADR-006](DECISIONS.md#adr-006--separated-frontend--backend-repository-layout).
-- **Day 2: Dashboard Layout & Navigation Polish (2026-12-28):**
-  - Updated KPI cards to `Total Content`, `Published Content`, `Scheduled Content`, and `Total Revenue` (all explicitly labeled demo/sample data) with matching Lucide icons (`CalendarClock`, `Wallet`) and hover states.
-  - Upgraded `AnalyticsPreviewCard.jsx` to **Performance Overview** with dynamic `7D`/`30D` period summary strip (`Period views`, `Avg. / day|week`, `Avg. engagement`, `Peak`), dashed period average `ReferenceLine`, visible data point markers, and refined legend/tooltip.
-  - Polished sidebar active border/spacing (`Day 2 Preview` badge) and made notifications individually toggleable (read/unread) with an unread count pill inside the popover (`2 unread` / `All read`) plus `Demo` badge in profile dropdown.
-  - Added live item count pills to **Upcoming Content** and **Recent Content**, plus interactive status filter pills (`All`, `Published`, `In Review`) on **Recent Content** with combined empty-state reset handling.
-  - Passed `npm --prefix frontend run build` (`228ms`) and headless Chrome QA (`14/14` checks, `0` console errors, `0` failed requests, `0px` horizontal overflow across `1440×900`, `768×1024`, `390×844`).
-- **Day 3: Content Library — CRUD Implementation (2026-12-28):**
-  - Replaced the `Content Library` placeholder with a functional CRUD module (`frontend/src/pages/ContentLibrary.jsx`).
-  - Separated persistence & validation helpers (`frontend/src/data/contentStorage.js`) and seed data (`frontend/src/data/contentLibraryData.js`) from UI components.
-  - Added accessible Create/Edit modal (`ContentFormModal.jsx`) with inline validation (`title` required/min-length, `scheduledDate` required when status is `Scheduled`, field length limits) and Delete confirmation modal (`ConfirmDeleteModal.jsx`).
-  - Implemented `localStorage` persistence (`creovate_content_library_v1`): seeds sample items only when unset, never overwrites saved data (including intentional empty `[]`), and recovers safely with a warning banner if stored JSON is malformed.
-  - Implemented title search, filters by platform/status/type, sorting (`created-desc`, `created-asc`, `scheduled-asc`, `scheduled-desc`), reset filters, empty states, and feedback banners.
-  - Verified in real headless Chrome across full CRUD, validation, reload persistence, malformed JSON recovery, empty-array preservation, search/filter/sort, and responsive layouts (`1440×900`, `768×1024`, `390×844`). Updated mobile sort select width after visual inspection.
-- **Day 4: Overview & Content Library Integration (2026-12-28):**
-  - Created `frontend/src/data/dashboardSelectors.js` with pure calculation/projection helpers (`calculateDashboardStats`, `selectRecentContent`, `selectUpcomingContent`, `formatDisplayDate`).
-  - Lifted shared `contentItems` state into `frontend/src/App.jsx` using existing `contentStorage.js` (single source of truth; zero duplicated `localStorage` logic).
-  - Removed duplicate hardcoded content fixtures (`DASHBOARD_STATS`, `RECENT_CONTENT`, `UPCOMING_CONTENT`) from `frontend/src/data/dashboardData.js`.
-  - Connected Overview KPIs (`Total Content`, `Published Content`, `Scheduled Content`, `Draft Content`), **Recent Content**, **Upcoming Content** (strictly `Scheduled`, sorted by nearest date, safe `"Date not set"` fallback), and global Topbar search directly to Content Library records.
-  - Separated **Total Revenue** (`$4,850`) into a dedicated dashed demo-only bar explicitly stating it is **not calculated from content records**.
-  - Verified end-to-end in headless Chrome (`6→7→6` live sync, `Draft→Published→Scheduled` transitions, reload persistence, missing-date edge case, empty library `0/0/0/0` states, chart toggle, search, `1440×900`/`768×1024`/`390×844` overflow `0px`, `0` console errors/4xx) and production build (`244ms`).
-- **Day 5: Content Calendar (2026-12-28):**
-  - Created pure local-timezone calendar utilities (`frontend/src/data/calendarUtils.js`) reusing exported `isValidIsoDate` from `dashboardSelectors.js` (strict calendar-day validation preventing UTC shifts or impossible dates like `2026-02-31`).
-  - Added optional `defaultValues` support to `ContentFormModal.jsx` so adding content from a selected date preselects `scheduledDate` and `status: 'Scheduled'`.
-  - Built `frontend/src/pages/ContentCalendar.jsx` connected directly to shared `contentItems`, `onCreateItem`, and `onUpdateItem` from `App.jsx`: monthly grid, weekday alignment, prev/next/`Today` navigation, outside-month cell click handling, Today highlight, multiple items per date, status-colored chips (desktop/tablet) and compact dots (mobile), selected-date details panel with Edit & Add actions, platform/status filters with **Clear filters**, undated/invalid item count hint, and empty states.
-  - Verified in headless Chrome across December 2026 & January 2027 alignment, navigation, multi-item creation on the same date, edit syncing back to Overview KPIs, filters, invalid-date safety, reload persistence, empty library, responsive layouts (`1440×900`, `768×1024`, `390×844`, `0px` overflow), and `0` console errors/4xx.
+### Overview dashboard (live local sync)
+- **Completed:** `dashboardSelectors.js` (`calculateDashboardStats`, `selectRecentContent`, `selectUpcomingContent`, `formatDisplayDate`) and `Dashboard.jsx`. Lifted shared `contentItems` state into `frontend/src/App.jsx` using `contentStorage.js` (single source of truth; removed duplicate hardcoded content fixtures from `dashboardData.js`). Displays dynamic KPIs (`Total`, `Published`, `Scheduled`, `Draft`), Recent Content with status filter pills, Scheduled-only Upcoming Content ordered nearest-first (`"Date not set"` fallback), and a clearly separated **Demo only** `Total Revenue` strip (`$4,850`) plus **Performance Overview** demo reach chart (`7D`/`30D` toggle, dynamic period summary strip, dashed period average line).
+- **Related decisions:** [D04](DECISIONS.md).
 
-## 3. Existing Implemented Features (Demo Data Only)
+### Content Calendar (shared state)
+- **Completed:** `calendarUtils.js` (local-timezone month grid, weekday alignment, strict `isValidIsoDate` guard) and `ContentCalendar.jsx`. Monthly grid with previous/next month and `Today` navigation, outside-month cell navigation, Today highlight, multiple items per date, status-colored chips (desktop/tablet) and compact dots (mobile), selected-date panel, prefilled **Add Content** (`Scheduled` + chosen date), **Edit** via reused `ContentFormModal.jsx`, platform/status filters, **Clear filters**, undated/invalid count hint, and empty states.
 
-- Responsive desktop sidebar (`256px`), mobile/tablet slide-over drawer with backdrop, close button, body scroll lock, and `Escape` key closing.
-- Sticky topbar with local content search (`Ctrl`/`Cmd+K` focus shortcut, clear button, cross-module quick-results popover), interactive notification popover (per-item read/unread toggle, unread pill, "Mark all read"), and profile dropdown (`Demo` badge, `Sign out` disabled).
-- Client-side React state navigation across 8 sidebar items.
-- Overview dashboard: greeting, dynamic current date, `Local sync · Demo analytics` badge, 4 **dynamic Content Library KPI cards** (`Total Content`, `Published Content`, `Scheduled Content`, `Draft Content`), separate **Demo only** `Total Revenue` strip (`$4,850`), **Performance Overview** Recharts area chart (`7D`/`30D` toggle, dynamic summary strip, dashed period average line, custom tooltip), **Upcoming Content** queue (strictly `Scheduled` records sorted by nearest date), and **Recent Content** table (latest Content Library records, status filter pills `All`/`Published`/`Scheduled`/`In Review`/`Draft`, internal mobile scroll wrapper, and empty states).
-- **Content Library (`localStorage` persisted, shared state with Overview & Calendar):** Full Create/Read/Update/Delete, form validation, delete confirmation dialog, title search, platform/status/type filters, created/scheduled sorting, safe malformed-data recovery, empty states, and feedback banners.
-- **Content Calendar (shared `contentItems` state):** Monthly grid with local-timezone weekday alignment, prev/next/`Today` navigation, cross-month date selection, Today highlight, multiple items per date, status-colored chips/mobile dots, platform/status filters with **Clear filters**, undated/invalid date indicator, selected-date panel, prefilled **Add Content** modal, and **Edit** syncing instantly with Content Library and Overview.
+### Analytics module (workflow analytics + separated demo preview)
+- **Completed:** `analyticsUtils.js` (local-timezone date filtering `7d`/`30d`/`90d`/`all`, status/platform/type distributions, monthly created vs. published activity) and `Analytics.jsx` (5 real KPIs, 4 Recharts charts: Status donut, horizontal Platform bar chart, Content Type bar chart, Monthly Creation & Publishing bar chart; invalid-date warning banner; empty range/library states; separate **Demo Data Only** reach preview).
 
-## 4. Placeholder Features (UI Shell Only)
+### Project structure & documentation baseline
+- **Completed:** Reorganized repository into `frontend/` + reserved dependency-free `backend/` placeholder (`D06`); aligned all 10 core Markdown docs with `Student_Project_Templates` formatting and Mermaid architecture diagrams; initialized Git on `main` and pushed initial commit `fa68610` to `https://github.com/pankaj-codes06/Dev-Creovate.git`.
+- **Related decisions:** [D06](DECISIONS.md).
 
-The following navigation items render [ModulePlaceholder.jsx](../frontend/src/components/ui/ModulePlaceholder.jsx) only:
-- `AI Studio`
-- `Analytics`
-- `Brand Collaborations`
-- `Revenue Manager`
-- `Settings`
+## Improvements and bug fixes
 
-## 5. Pending Work
+- **Initial shell & responsive fixes:** Added `frontend/public/favicon.svg` to resolve `/favicon.ico` `404`; stacked placeholder badge and icon vertically (`.placeholder-icon-wrap`); expanded mobile cross-module search popover to full viewport width (`12px` margins); added search input ellipsis and chart right-edge margin.
+- **Dashboard & navigation polish:** Refined sidebar active pill border/hover transitions, added per-item notification read/unread toggling and count pills, upgraded chart header with dynamic `7D`/`30D` summary strip and average `ReferenceLine`, and added status filter pills on Recent Content.
+- **Content Library mobile polish:** Expanded `#sort-content` select to full width on `<= 640px` to prevent option text truncation.
+- **Product-wide UI & quality audit fixes (2026-12-30):**
+  - Removed development leftover labels: replaced `"Day 6 Preview"` with `"Local Workspace"` (`Demo` badge kept) in `Sidebar.jsx`, replaced `"Creovate · Day 1 Foundation"` / `"Planned Module · In Progress"` with `"Creovate · Creator OS"` / `"Planned Module"` in `ModulePlaceholder.jsx`, and removed `(Day 3)`/`(Day 5)`/`(Day 6)` CSS comments in `global.css`.
+  - Fixed inconsistent demo notification date (`"2027 Creator Gear Stack"` → `Jan 4, 2027` to match `contentLibraryData.js`), removed 3 dead `MODULE_PLACEHOLDERS` entries (`content-library`, `content-calendar`, `analytics`) in `dashboardData.js`, and aligned Topbar/Library/Calendar/Modal subtitles to remove raw `localStorage` jargon.
+  - Added focus restoration on modal close in `ContentFormModal.jsx` and `ConfirmDeleteModal.jsx`, added a `prefers-reduced-motion: reduce` rule in `global.css`, replaced inline margin override in `ModulePlaceholder.jsx` with `.placeholder-wrapper .page-header`, and removed unused `.table-num` selector and `--color-violet-soft` custom property.
+- **Analytics QA fixes (2026-12-30):**
+  - Fixed singular/plural grammar in invalid-date exclusion notice (`"1 record has ... and was excluded"` vs. `"were excluded"`).
+  - Switched **Platform Distribution** to a horizontal `BarChart` (`layout="vertical"`, `interval={0}`) and added `interval={0}` on **Content Type Distribution** so all labels remain visible on `390×844` mobile.
+  - Made the first Analytics KPI card (`Total Content`) span full width on `<= 640px` for balanced `1+2+2` grid symmetry.
+  - Fixed an impossible-date rollover bug in `analyticsUtils.js` (`toLocalDateKey('2026-02-31')` previously fell through to `new Date(...)` and rolled forward to `'2026-03-03'`; it now returns `null`), and added explicit `.js` extensions on relative ESM imports in `analyticsUtils.js` and `calendarUtils.js` so Node's built-in test runner executes them directly.
+- **Documentation cleanup (2026-12-30):** Removed stray `np#` heading typo in `docs/BEST_PRACTICES.md`, removed duplicate/accidental `## core Functions` block and typo in `README.md`, aligned `FR-001`–`FR-030` & `NFR-001`–`NFR-010` across `README.md` and `docs/REQUIREMENTS.md`, and replaced day-wise tracking with feature-based progress.
 
-- Answer open product discovery/requirements questions (`OQ-01`–`OQ-10` in [REQUIREMENTS.md](REQUIREMENTS.md)) to lock V1 scope, business rules, and measurable NFRs.
-- Complete Phase 3 (Technology Investigation) for backend, database, auth, AI, routing, linting, testing, and hosting.
-- Complete Phase 4 (Architecture Review) for the full-stack design.
-- Initialize Git repository (only when approved by the project owner).
-- Add linting, formatting, and automated test infrastructure (`TBD`).
-- Implement V1 features after foundation decisions are accepted.
+## Testing and verification
 
-## 6. Known Bugs & Limitations
+- **Unit tests (`node:test`):** `npm --prefix frontend test` passed (`13/13` tests, `5` suites, `0` failed, `61.80ms`) covering `toLocalDateKey`, `filterItemsByDateRange`, `calculateStatusSummary`, `buildPlatformDistribution`, `buildTypeDistribution`, `buildMonthlyActivity`, empty/non-array inputs, invalid/impossible dates, and cross-year chronological ordering (`frontend/tests/analyticsUtils.test.js`).
+- **Production build:** `npm --prefix frontend run build` passed (`299ms`, `dist/index.html` `0.77 kB`, gzip `0.43 kB`; CSS `43.08 kB`, gzip `7.27 kB`; JS `768.77 kB`, gzip `220.47 kB`; informational Vite >500 kB chunk notice from bundling React `^19.3.1` + Recharts `^3.11.3` into a single entry chunk — no premature code-splitting applied).
+- **Headless Chrome QA — verified modules:**
+  - **Shell & Overview:** Desktop (`1440×900`), tablet (`768×1024`), mobile (`390×844`), all 8 nav views, mobile drawer open/close, `Escape` handling, search + `Ctrl`/`Cmd+K`, notifications, profile dropdown, chart `7D`/`30D` toggle, live KPI/Recent/Upcoming sync, missing-date handling (`"Date not set"`), empty library `0` states (`0` console errors, `0px` horizontal overflow).
+  - **Content Library:** Full CRUD, validation errors, reload persistence, malformed-JSON recovery banner, empty `[]` preservation, title search, platform/status/type filters, sorting, delete confirmation Cancel/Confirm (`0` console errors).
+  - **Content Calendar:** Month/weekday alignment, previous/next/`Today` navigation, outside-month cell clicks, multi-item dates, prefilled Add Content, Edit sync back to Overview, platform/status filters, invalid-date safety (`2026-02-31`, `not-a-date`), reload persistence, empty state (`0px` horizontal overflow, `0` console errors).
+  - **Analytics (2026-12-30):** Real KPIs (`6/2/2/1/1`), status donut (`17%/17%/33%/33%`), all 5 Recharts SVGs rendered, date ranges (`Last 7 days` = `1`, `Last 30/90 days` & `All time` = `6`), live CRUD sync + reload persistence, invalid-date exclusion warning grammar, empty-range recovery (`Show All time`), empty library `0` state + separated demo preview, Overview/Library/Calendar regressions, responsive layouts (`0px` overflow across `1440×900`, `768×1024`, `390×844`), real pointer hover tooltips verified on all 4 Analytics charts (`Status`, `Platform`, `Content Type`, `Monthly Activity`) plus the **Demo Data Only** `7D`/`30D` toggle (`116.2K` → `412.6K`) and tooltip, date-range switch timings `33.7–61.8ms`, `0` console errors, `0` warnings, `0` exceptions, `0` HTTP 4xx/5xx.
+  - **Product-wide UI & quality audit (2026-12-30):** Verified all 8 navigation views (`0px` desktop overflow, zero `"Day N"`/`"In Progress"` leftovers), updated sidebar `"Local Workspace"` pill and notification date consistency, Content Library CRUD + validation (`"Content title is required."`), Calendar + Analytics + Overview cross-module sync (`6 → 7 → 6`), modal close focus restoration (`Add Content` and `Delete` trigger buttons), responsive layouts (`0px` overflow across `768×1024` tablet and `390×844` mobile for all 4 core modules), visual inspection of desktop and mobile captures, `0` console errors, `0` warnings, `0` exceptions.
+- **Cross-browser status:** Google Chrome **PASS**; Safari **NOT TESTED** (`safaridriver` returned HTTP `500` — "Allow remote automation" is disabled in Safari Settings); Firefox **NOT TESTED** (not installed on this machine).
+- **Still untested:** Automated UI/component/E2E tests (`TBD`); Safari and Firefox cross-browser checks (`TBD`); linting/formatting tooling (`TBD`).
 
-- **No active runtime bugs** found during the latest headless Chrome QA pass.
-- **Local browser persistence only:** Content Library and Overview sync via browser `localStorage` (not synced across devices or backed by a server database). `Total Revenue`, **Performance Overview** chart series, and notifications remain static demo-only previews.
-- **No URL routing:** Reloading always returns to `Overview`; browser Back/Forward buttons do not switch views.
-- **No backend / DB / auth / persistence / real integrations:** None implemented.
-- **Vite single-chunk warning:** Build outputs an informational notice that JS bundle exceeds 500 kB (`~705 kB` minified / `~205 kB` gzip) because Recharts + React are bundled together.
-- **No Git repo:** Workspace has no `.git` directory yet.
-- **No automated test or lint scripts:** Only `dev`, `build`, and `preview` exist in `frontend/package.json`; `backend/package.json` has no scripts or dependencies yet.
+## Pending work and blockers
 
-## 7. Current Milestone
-
-**Day 5 Frontend Complete (`Content Calendar` synced with `Content Library` & `Overview`) · Phase 5 Docs Complete** — awaiting owner confirmation before Day 6 or finalizing Phase 1–3 backend/database decisions.
-
-## 8. Next Recommended Task
-
-Resolve **Open Questions `OQ-01` through `OQ-06`** in [REQUIREMENTS.md](REQUIREMENTS.md) — starting with confirming which modules belong in V1 for a realistic ~1 month solo build — then update `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, and `docs/ROADMAP.md` before choosing backend/database technologies.
+- **Blocker — open product decisions:** Resolve `OQ-05`–`OQ-10` (and clarify single-user vs. multi-user in `OQ-03`) in [REQUIREMENTS.md](REQUIREMENTS.md) before locking V1 scope or selecting backend/database/auth/hosting technologies.
+- **Placeholder modules:** `AI Studio`, `Brand Collaborations`, `Revenue Manager`, and `Settings`.
+- **Engineering foundation gaps:** Client-side URL routing, backend API & database, authentication, automated UI/E2E tests, linting/formatting, CI/CD, and committed `LICENSE` file.
+- **Next action:** Review and resolve `OQ-05` and `OQ-06` to unblock backend/database technology selection.

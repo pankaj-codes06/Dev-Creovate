@@ -188,7 +188,7 @@ export default function ContentCalendar({ items, onCreateItem, onUpdateItem }) {
             </span>
           </div>
           <p className="page-subtitle">
-            Schedule and manage Content Library items across a monthly view (localStorage synced).
+            Schedule and manage your Content Library items in a monthly view.
           </p>
         </div>
 

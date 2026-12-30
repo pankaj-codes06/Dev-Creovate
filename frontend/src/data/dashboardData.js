@@ -44,7 +44,7 @@ export const ANALYTICS_SERIES = {
 export const DEMO_NOTIFICATIONS = [
   {
     id: 'n-1',
-    title: 'Demo reminder: "2027 Creator Gear Stack" is slated for Dec 26.',
+    title: 'Demo reminder: "2027 Creator Gear Stack" is slated for Jan 4, 2027.',
     time: '12 min ago',
     unread: true,
   },
@@ -72,39 +72,6 @@ export const MODULE_PLACEHOLDERS = {
       'Repurpose one idea for multiple platforms',
       'Brand voice presets & tone controls',
       'Saved idea bank connected to your library',
-    ],
-  },
-  'content-library': {
-    title: 'Content Library',
-    description:
-      'Your searchable repository for every script, thumbnail, caption, draft, and published asset across every channel.',
-    features: [
-      'Unified grid and table asset views',
-      'Filter by platform, format, and status',
-      'Version history for scripts and captions',
-      'Reusable tags and campaign folders',
-    ],
-  },
-  'content-calendar': {
-    title: 'Content Calendar',
-    description:
-      'Plan upcoming releases across platforms with a clear monthly and weekly publishing schedule.',
-    features: [
-      'Monthly, weekly, and queue layouts',
-      'Color-coded channel & campaign tags',
-      'Drag-to-reschedule publishing slots',
-      'Review deadlines and sponsor checkpoints',
-    ],
-  },
-  analytics: {
-    title: 'Analytics',
-    description:
-      'Cross-platform performance insights to understand what resonates, track growth trends, and guide future content.',
-    features: [
-      'Channel comparison and trend breakdowns',
-      'Top-performing formats and posting windows',
-      'Audience retention and engagement summaries',
-      'Exportable sponsor performance snapshots',
     ],
   },
   collaborations: {

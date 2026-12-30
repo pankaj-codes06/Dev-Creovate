@@ -11,6 +11,7 @@ export default function ConfirmDeleteModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevFocused = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -30,6 +31,9 @@ export default function ConfirmDeleteModal({
       clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', handleKeyDown, true);
+      if (prevFocused && typeof prevFocused.focus === 'function') {
+        prevFocused.focus();
+      }
     };
   }, [isOpen, onCancel]);
 

@@ -3,7 +3,7 @@
  * Always builds YYYY-MM-DD keys using local calendar parts to prevent UTC shifts.
  */
 
-import { isValidIsoDate } from './dashboardSelectors';
+import { isValidIsoDate } from './dashboardSelectors.js';
 
 export const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 

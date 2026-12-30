@@ -1,35 +1,25 @@
-# AGENTS.md — Rules for AI Coding Agents
+# Instructions for coding assistants
 
-Every AI assistant working in the **Creovate** repository must follow these rules.
+Read [README.md](README.md), [AI_CONTEXT.md](AI_CONTEXT.md), [docs/PROGRESS.md](docs/PROGRESS.md), and the relevant design documents before editing. Inspect existing files first. If instructions conflict, explain the conflict and ask for clarification.
 
-## Core Principles
+## Rules
 
-1. **Inspect before editing.** Read the relevant files (`frontend/package.json` / `backend/package.json`, affected components, styles, and relevant docs in `docs/`) before proposing or making changes. Never assume a file, dependency, or feature exists without checking.
-2. **Follow the existing architecture.** Respect the layout/UI/page/data/styles organization documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and conventions in [docs/BEST_PRACTICES.md](docs/BEST_PRACTICES.md).
-3. **Use JavaScript, not TypeScript.** Write `.js` and `.jsx` files only. Do not add TypeScript configs, `.ts`/`.tsx` files, or type-checking tooling unless the project owner explicitly updates [docs/DECISIONS.md](docs/DECISIONS.md).
-4. **Write readable, maintainable code.** Prefer clear component names, small focused modules, semantic HTML, and existing CSS custom properties in `frontend/src/styles/global.css`. Avoid overengineering.
-5. **Avoid unnecessary dependencies.** Do not install or upgrade packages without explaining why they are needed and getting explicit approval. Check [docs/TECH_STACK.md](docs/TECH_STACK.md) first.
-6. **Preserve existing functionality.** Do not delete, refactor away, or overwrite working code or behavior without explicit approval.
-7. **Do not invent requirements or decisions.** If product scope, business rules, backend stack, or API contracts are `TBD`, mark them `TBD` and ask before implementing. Never present demo data as real/live data.
-8. **Explain planned changes before implementation.** For non-trivial changes, summarize which files will change, why, and any risks before editing files.
-9. **Test and verify before reporting completion.** Run the relevant checks (at minimum `npm run build` for frontend changes, plus browser/responsive checks when UI changes). Report actual observed results honestly — never claim untested checks passed.
-10. **Never commit or push without explicit permission.** Do not run `git commit`, `git push`, `git reset --hard`, or initialize a repo unless explicitly asked.
-11. **Keep documentation updated.** When a decision, dependency, architecture boundary, milestone, or limitation changes, update the matching file (`README.md`, `AI_CONTEXT.md`, or `docs/*`) in the same task.
+- **Plan before large edits.** Explain which files will change, why, and any risks before modifying code. Stay strictly within the requested scope.
+- **JavaScript only.** Write `.js` and `.jsx` files inside `frontend/src/`. Do not introduce TypeScript without an accepted decision in [docs/DECISIONS.md](docs/DECISIONS.md).
+- **Preserve working code and conventions.** Follow the existing folder boundaries and CSS custom properties in `frontend/src/styles/global.css`. Avoid duplicate folders (for example, keep `components/ui/` only) and do not overwrite unrelated work.
+- **No unapproved dependencies or stack changes.** Check [docs/TECH_STACK.md](docs/TECH_STACK.md) before proposing any package or backend/database choice.
+- **Do not invent requirements or fake live data.** Leave unresolved product decisions marked `TBD`. Keep demo data visually labeled as demo data.
+- **Protect secrets and Git history.** Never include credentials or personal data in code or examples. Never commit, push, force-push, or run destructive Git commands without explicit permission.
+- **Verify honestly.** Run relevant checks after changes and report exact results, changed files, and anything untested.
+- **Keep docs synchronized.** Update [docs/PROGRESS.md](docs/PROGRESS.md), [docs/DECISIONS.md](docs/DECISIONS.md), or [AI_CONTEXT.md](AI_CONTEXT.md) when verified status or decisions change.
 
-## Documentation References
+## Project-specific checks
 
-- Project overview and setup: [README.md](README.md)
-- Agent context snapshot: [AI_CONTEXT.md](AI_CONTEXT.md)
-- Requirements & open questions: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
-- Architecture boundaries: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Verified stack & dependencies: [docs/TECH_STACK.md](docs/TECH_STACK.md)
-- Coding & QA standards: [docs/BEST_PRACTICES.md](docs/BEST_PRACTICES.md)
-- Confirmed decisions (ADRs): [docs/DECISIONS.md](docs/DECISIONS.md)
-- Delivery phases: [docs/ROADMAP.md](docs/ROADMAP.md)
-- Current progress & limitations: [docs/PROGRESS.md](docs/PROGRESS.md)
+Run inside `frontend/`:
 
-## Quick Prohibitions
+```sh
+npm run build   # verified production build
+npm run dev     # local dev server (check UI at 1440x900, 768x1024, 390x844)
+```
 
-- Do **not** build backend, database, auth, AI, social, or payment integrations until confirmed in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), [docs/TECH_STACK.md](docs/TECH_STACK.md), and [docs/DECISIONS.md](docs/DECISIONS.md).
-- Do **not** silently alter the brand palette, typography, or layout without approval.
-- Do **not** introduce duplicate documentation — link to the canonical source of truth instead.
+Lint and automated test scripts are not configured yet (`TBD`).
